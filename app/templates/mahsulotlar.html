@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %} Mahsulotlar {% endblock title %}
+
+{% block content %}
+
+    <main class="page-section">
+        <div class="container">
+            <div class="section-title"><h1>Mahsulotlar</h1>
+                <p>Barcha maishiy texnika va elektronika bir joyda</p>
+                <div class="line"></div>
+            </div>
+            <div class="shop-layout">
+                <aside class="shop-sidebar">
+                    <div class="filter-group"><h4>Toifalar</h4>
+                        <ul class="filter-list">
+                            <li><label><input type="radio" checked> Barchasi</label></li>
+                            <li><label><input type="radio"> Smartfonlar</label></li>
+                            <li><label><input type="radio"> Noutbuklar</label></li>
+                            <li><label><input type="radio"> Televizorlar</label></li>
+                            <li><label><input type="radio"> Maishiy texnika</label></li>
+                        </ul>
+                    </div>
+                    <div class="filter-group"><h4>Brendlar</h4>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox"> Apple</label></li>
+                            <li><label><input type="checkbox"> Samsung</label></li>
+                            <li><label><input type="checkbox"> LG</label></li>
+                            <li><label><input type="checkbox"> Xiaomi</label></li>
+                        </ul>
+                    </div>
+                </aside>
+                <div class="shop-main">
+                    <form class="shop-header">
+                        <div class="shop-search"><i class="fa-solid fa-search"
+                                                    style="color: var(--text-gray);"></i><input type="text"
+                                                                                                placeholder="Model yoki nomini kiriting...">
+                        </div>
+                        <div class="shop-sort"><select>
+                            <option>Ommabopligi</option>
+                            <option>Arzonlari oldin</option>
+                            <option>Qimmatlari oldin</option>
+                            <option>Yangilari</option>
+                        </select></div>
+                        <button type="submit" class="btn btn-primary">Filtrlash</button>
+                    </form>
+
+                    {% for product in products %}
+                        <div class="product-grid">
+                            <div class="product-card">
+                                <div class="badge">Aksiya</div>
+                                <a href="mahsulot-detail.html" class="product-img"><img
+                                        src="{{ product.image.url }}"
+                                        alt="iPhone 15 Pro Max"></a>
+                                <div class="product-info">
+                                    <div class="product-category">{{ product.catalog }}</div>
+                                    <h3 class="product-title"><a href="mahsulot-detail.html">{{ product.name }}</a></h3>
+                                    <div class="product-price-row">
+                                        <div class="price-box"><span class="old-price">{{ product.price }}</span><span
+                                                class="price">{{ product.price }}</span></div>
+                                        <a href="savatcha.html" class="add-cart-btn"><i
+                                                class="fa-solid fa-cart-plus"></i></a></div>
+                                    <a href="mahsulot-detail.html" class="btn btn-outline"
+                                       style="margin-top:14px;width:100%;">Batafsil</a></div>
+                            </div>
+                        </div>
+                    {% endfor %}
+
+                    <div class="pagination">
+                        {% if page_obj.has_previous %}
+                            <a class="page-btn" href="?page={{ page_obj.previous_page_number }}">‹</a>
+                        {% endif %}
+
+                        {% for page in page_obj.paginator.page_range %}
+                            {% if page == page_obj.number %}
+                                <a class="page-btn" class="active">{{ page }}</a>
+                            {% else %}
+                                <a class="page-btn" href="?page={{ page }}">{{ page }}</a>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <a class="page-btn" href="?page={{ page_obj.next_page_number }}">&raquo;</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock content %}

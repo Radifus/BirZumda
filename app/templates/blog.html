@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %} Blog {% endblock title %}
+
+{% block content %}
+
+    <main class="page-section">
+        <div class="container">
+            <div class="section-title"><h1>Texnologiyalar Olami</h1>
+                <p>Texnika tanlash bo'yicha foydali maslahatlar va yangiliklar</p>
+                <div class="line"></div>
+            </div>
+            <div class="blog-grid">
+                {% for blog in blogs %}
+                    <article class="blog-card"><a href="blog-detail.html" class="blog-img"><img
+                            src="{{ blog.image.url }}"
+                            alt="tv"></a>
+                        <div class="blog-content">
+                            <div class="blog-meta"><span><i
+                                    class="fa-solid fa-calendar-day"></i> 2 Mart, 2026</span><span
+                                    style="color:var(--text-gray)"><i class="fa-solid fa-user-edit"></i> Muharrir</span>
+                            </div>
+                            <h3 class="blog-title"><a href="blog-detail.html">{{ blog.name }}</a></h3>
+                            <p class="blog-desc">{{ blog.text }}</p><a href="blog-detail.html" class="read-more">O'qishni
+                            davom ettirish <i
+                                    class="fa-solid fa-arrow-right"></i></a></div>
+                    </article>
+                {% endfor %}
+            </div>
+            <div class="pagination">
+                {% if page_obj.has_previous %}
+                    <a class="page-btn" href="?page={{ page_obj.previous_page_number }}">‹</a>
+                {% endif %}
+
+                {% for page in page_obj.paginator.page_range %}
+                    {% if page == page_obj.number %}
+                        <a class="page-btn" class="active">{{ page }}</a>
+                    {% else %}
+                        <a class="page-btn" href="?page={{ page }}">{{ page }}</a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <a class="page-btn" href="?page={{ page_obj.next_page_number }}">&raquo;</a>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+{% endblock content %}
